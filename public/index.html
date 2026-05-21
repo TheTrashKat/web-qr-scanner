@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escáner QR</title>
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+
+    #reader {
+      width: 100%;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <h1>Escanear código QR</h1>
+
+  <div id="reader"></div>
+
+  <div id="result">Esperando escaneo...</div>
+
+  <script>
+    const result = document.getElementById("result");
+
+    function onScanSuccess(decodedText) {
+      result.innerHTML = `
+        <strong>QR detectado:</strong><br>
+        ${decodedText}
+      `;
+
+      console.log("QR:", decodedText);
+    }
+
+    function onScanFailure(error) {
+      // Se ejecuta constantemente mientras busca QR
+    }
+
+    const scanner = new Html5QrcodeScanner("reader", {
+      fps: 10,
+      qrbox: {
+        width: 250,
+        height: 250
+      },
+      rememberLastUsedCamera: true,
+      supportedScanTypes: [
+        Html5QrcodeScanType.SCAN_TYPE_CAMERA
+      ]
+    });
+
+    scanner.render(onScanSuccess, onScanFailure);
+  </script>
+</body>
+</html>
