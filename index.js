@@ -65,8 +65,62 @@ app.post("/api/qrs", (req, res) => {
   );
 });
 
+
+app.post("/user/add", (req, res) => {
+  var contenido  = req.body;
+  console.log(contenido,req.body)
+
+  if (!contenido) {
+    return res.status(400).json({
+      error: "El campo contenido es obligatorio"
+    });
+  }
+
+  db.run(
+    "INSERT INTO persona (name) VALUES (?)",
+    [contenido.name],
+    function (err) {
+      if (err) {
+        return res.status(500).json({
+          error: err.message
+        });
+      }
+
+      res.status(201).json({
+        message: "QR guardado correctamente",
+        id: this.lastID,
+        contenido
+      });
+    }
+  );
+});
+
+app.get("/users", (req, res) => {
+
+  db.run(
+    "select * from persona",
+    "",
+    function (err, ress) {
+      if (err) {
+        return res.status(500).json({
+          error: err.message
+        });
+        
+      }
+
+      console.log(ress)
+      res.status(200).json({
+        message: "QR guardado correctamente",
+        id: this.lastID,
+        b:ress.json(rows)
+      });
+    }
+  );
+});
+
 // Listar QRs
 app.get("/api/qrs", (req, res) => {
+  console.log("Here")
   db.all(
     "SELECT * FROM qrs ORDER BY id DESC",
     [],
